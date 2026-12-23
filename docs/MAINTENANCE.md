@@ -8,6 +8,9 @@ Running record of site maintenance. Newest entries first. (Also kept in the clau
 - Added the Tim Tackett Memorial posts: part 1 (2026-12-13, `r6Bmpa7L8-g`, 57min) and part 2 (2026-12-21, `02_2aY1je2Y`, 44min). Thumbnails are in `wp-content/uploads/2026/12/`.
 - Skipped the short clips on the channel, as before.
 
+### Build
+- Build failed on GitHub Actions after the push: `cannot load such file -- bigdecimal (LoadError)`. Ruby 3.4 no longer ships `bigdecimal` as a default gem, and Liquid 4 needs it. Fixed by adding `gem 'bigdecimal'` to the Gemfile. The repo has no Gemfile.lock, so every CI build resolves the newest gems, and a new release can break the build without any change to the site.
+
 ## 2026-09-25/26
 
 ### Podcast
